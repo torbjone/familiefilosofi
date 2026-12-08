@@ -41,14 +41,19 @@ Lag en ny fil i `sporsmal/`, f.eks. `sporsmal/filosofi-21.md`:
 
 ```
 ---
-kategori: filosofi
+kategori: gate
 opprettet: 2026-12-08
+svar: Vann, for eksempel en elv.
 ---
 
-Hva ville du gjort hvis du kunne snakke med dyr i én dag?
+Hva kan løpe, men har ikke noen bein?
 ```
 
 `kategori` må være én av `filosofi`, `naturvitenskap`, `etikk`, `logikk`, `gate`.
+`svar` er valgfri: når den finnes, kan man trykke på spørsmålet på siden for å
+se svaret. Bruk den for spørsmål med et tydelig svar (særlig logikk og gåter,
+men også naturfag). Filosofi- og etikkspørsmål skal ikke ha svar – de er til
+diskusjon.
 Deretter `python3 bygg.py` og `./last-opp.sh`. Slett filen for å fjerne spørsmålet.
 
 ## Nye spørsmål automatisk når lista går tom

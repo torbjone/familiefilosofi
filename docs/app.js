@@ -75,10 +75,28 @@ function tegnListe() {
     const merke = document.createElement("span");
     merke.className = "merke merke--" + spm.kategori;
     merke.textContent = KATEGORINAVN[spm.kategori] || spm.kategori;
-    const tekst = document.createElement("p");
-    tekst.className = "sporsmal__tekst";
-    tekst.textContent = spm.tekst;
+    let tekst;
+    if (spm.svar) {
+      tekst = document.createElement("button");
+      tekst.type = "button";
+      tekst.className = "sporsmal__tekst sporsmal__tekst--knapp";
+      tekst.dataset.svar = spm.slug;
+      tekst.setAttribute("aria-expanded", "false");
+      tekst.title = "Trykk for å se svaret";
+      tekst.textContent = spm.tekst;
+    } else {
+      tekst = document.createElement("p");
+      tekst.className = "sporsmal__tekst";
+      tekst.textContent = spm.tekst;
+    }
     hoved.append(merke, tekst);
+    if (spm.svar) {
+      const svar = document.createElement("p");
+      svar.className = "sporsmal__svar skjult";
+      svar.id = "svar-" + spm.slug;
+      svar.textContent = spm.svar;
+      hoved.appendChild(svar);
+    }
 
     const knapper = document.createElement("div");
     knapper.className = "sporsmal__knapper";
@@ -210,6 +228,14 @@ async function start() {
   });
 
   el("sporsmal-liste").addEventListener("click", (e) => {
+    const svarKnapp = e.target.closest("[data-svar]");
+    if (svarKnapp) {
+      const svar = el("svar-" + svarKnapp.dataset.svar);
+      if (!svar) return;
+      const skjult = svar.classList.toggle("skjult");
+      svarKnapp.setAttribute("aria-expanded", String(!skjult));
+      return;
+    }
     const knapp = e.target.closest(".tommel");
     if (!knapp) return;
     const slug = knapp.dataset.slug;

@@ -51,12 +51,15 @@ Regler:
 - Vanskelighetsgrad som passer for 8-12 år.
 - Unngå mørke, skumle eller voksne temaer.
 - Ikke gjenta spørsmål som allerede er laget.
+- Inkluder et kort «svar» (én setning) for kategoriene logikk, gate og
+  naturvitenskap, der spørsmålet har et tydelig svar. For filosofi og etikk
+  skal det ikke være noe svar – de er til diskusjon.
 
 Svar KUN med gyldig JSON på dette formatet, uten kodeblokk rundt:
 {
   "sporsmal": [
     {"kategori": "filosofi", "tekst": "Hva ville du gjort hvis ...?"},
-    {"kategori": "gate", "tekst": "Hva kan løpe uten bein?"}
+    {"kategori": "gate", "tekst": "Hva kan løpe uten bein?", "svar": "Vann, for eksempel en elv."}
   ]
 }
 """
@@ -142,7 +145,7 @@ def neste_nummer(kategori: str) -> int:
     return hoyeste + 1
 
 
-def skriv_sporsmal(kategori: str, tekst: str) -> pathlib.Path:
+def skriv_sporsmal(kategori: str, tekst: str, svar: str = "") -> pathlib.Path:
     SPORSMAL.mkdir(parents=True, exist_ok=True)
     n = neste_nummer(kategori)
     while True:
@@ -154,9 +157,10 @@ def skriv_sporsmal(kategori: str, tekst: str) -> pathlib.Path:
         "---\n"
         f"kategori: {kategori}\n"
         f"opprettet: {date.today().isoformat()}\n"
-        "---\n\n"
-        f"{tekst}\n"
     )
+    if svar:
+        innhold += f"svar: {svar}\n"
+    innhold += "---\n\n" + f"{tekst}\n"
     mal.write_text(innhold, encoding="utf-8")
     return mal
 
@@ -199,11 +203,12 @@ def main() -> int:
     for item in nye:
         kategori = str(item.get("kategori", "")).lower()
         tekst = " ".join(str(item.get("tekst", "")).split())
+        svar = " ".join(str(item.get("svar", "")).split())
         if kategori not in GYLDIG_KATEGORI or not tekst:
             continue
         if any(tekst.lower() == e.lower() for e in eksisterende):
             continue
-        mal = skriv_sporsmal(kategori, tekst)
+        mal = skriv_sporsmal(kategori, tekst, svar)
         eksisterende.append(tekst)
         skrevet += 1
         print(f"Skrev {mal.relative_to(ROT)}")

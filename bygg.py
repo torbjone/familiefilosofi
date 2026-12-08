@@ -92,6 +92,7 @@ def main() -> int:
                 "kategori": kategori,
                 "opprettet": felt.get("opprettet", ""),
                 "tekst": " ".join(tekst.split()),
+                "svar": " ".join(felt.get("svar", "").split()),
             }
         )
 

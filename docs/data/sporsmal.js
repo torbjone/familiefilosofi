@@ -1,26 +1,26 @@
 window.SPORSMAL_DATA = {
  "dato": "2026-12-08",
  "dagens": [
-  "filosofi-01",
-  "logikk-03",
-  "etikk-22",
-  "logikk-18",
-  "filosofi-18",
-  "naturvitenskap-15",
-  "etikk-09",
-  "filosofi-04",
-  "gate-17",
-  "logikk-14",
-  "gate-16",
-  "gate-25",
-  "logikk-25",
-  "etikk-02",
-  "naturvitenskap-11",
+  "gate-20",
+  "naturvitenskap-24",
+  "logikk-36",
+  "logikk-01",
+  "naturvitenskap-30",
   "etikk-10",
+  "gate-22",
+  "gate-30",
+  "etikk-38",
   "filosofi-28",
-  "filosofi-03",
-  "etikk-05",
-  "logikk-28"
+  "gate-38",
+  "gate-27",
+  "logikk-34",
+  "filosofi-14",
+  "etikk-14",
+  "naturvitenskap-07",
+  "etikk-23",
+  "logikk-20",
+  "logikk-03",
+  "naturvitenskap-40"
  ],
  "sporsmal": [
   {
@@ -248,6 +248,62 @@ window.SPORSMAL_DATA = {
    "svar": ""
   },
   {
+   "slug": "etikk-33",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du hører at noen sier noe sårende om en klassekamerat bak ryggen hans. Hva gjør du?",
+   "svar": ""
+  },
+  {
+   "slug": "etikk-34",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Er det greit å ta igjen hvis noen tok noe fra deg først?",
+   "svar": ""
+  },
+  {
+   "slug": "etikk-35",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du ser at noen har glemt sekken sin på bussen. Hva gjør du?",
+   "svar": ""
+  },
+  {
+   "slug": "etikk-36",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du knekker en kopp hjemme hos en venn ved et uhell. Hva gjør du?",
+   "svar": ""
+  },
+  {
+   "slug": "etikk-37",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du ser at noen blir dyttet ut av køen i kantina. Hva gjør du?",
+   "svar": ""
+  },
+  {
+   "slug": "etikk-38",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du finner en mobiltelefon på skolen. Hva gjør du?",
+   "svar": ""
+  },
+  {
+   "slug": "etikk-39",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du ser at en venn har med seg en mobil under prøven. Skal du si ifra?",
+   "svar": ""
+  },
+  {
+   "slug": "etikk-40",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du hører at noen skal ødelegge noe på skolen i helgen. Hva gjør du?",
+   "svar": ""
+  },
+  {
    "slug": "filosofi-01",
    "kategori": "filosofi",
    "opprettet": "2026-12-08",
@@ -469,6 +525,62 @@ window.SPORSMAL_DATA = {
    "kategori": "filosofi",
    "opprettet": "2026-12-08",
    "tekst": "Hvorfor tror du vi gjesper når andre gjesper?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-33",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det første du tenker på når du våkner om morgenen?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-34",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis du kunne laget din egen regel for skolen, hvilken regel ville du laget?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-35",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Tror du at tid går fortere når du har det gøy, eller er det bare noe vi sier?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-36",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er forskjellen på å ville noe og å trenge noe?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-37",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Kan man være ensom selv om man er sammen med mange andre?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-38",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva betyr det å ha flaks?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-39",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor tror du vi ler når noen blir overrasket?",
+   "svar": ""
+  },
+  {
+   "slug": "filosofi-40",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis du kunne gitt råd til deg selv om ti år, hva ville du sagt?",
    "svar": ""
   },
   {
@@ -696,6 +808,55 @@ window.SPORSMAL_DATA = {
    "svar": ""
   },
   {
+   "slug": "gate-33",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som går rundt i en hage, men står helt stille?",
+   "svar": "Et gjerde."
+  },
+  {
+   "slug": "gate-34",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Jeg er lett som en fjær, men den sterkeste mann kan ikke holde meg lenge. Hva er jeg?",
+   "svar": "Pusten."
+  },
+  {
+   "slug": "gate-35",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som skinner om dagen, men ikke om natten?",
+   "svar": "Solen."
+  },
+  {
+   "slug": "gate-36",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som har to øyne, men ikke kan se?",
+   "svar": "En brille."
+  },
+  {
+   "slug": "gate-37",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som vokser nedover?",
+   "svar": "Røttene på et tre."
+  },
+  {
+   "slug": "gate-38",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som går opp og ned, men ikke er en trapp?",
+   "svar": "En heis."
+  },
+  {
+   "slug": "gate-39",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som går inn i huset gjennom nøkkelhullet?",
+   "svar": "En nøkkel."
+  },
+  {
    "slug": "logikk-01",
    "kategori": "logikk",
    "opprettet": "2026-12-08",
@@ -920,6 +1081,62 @@ window.SPORSMAL_DATA = {
    "svar": ""
   },
   {
+   "slug": "logikk-33",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du har 10 kroner og kjøper en is for 4 kroner. Hvor mye får du tilbake?",
+   "svar": "6 kroner."
+  },
+  {
+   "slug": "logikk-34",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva kommer etter i rekken: 3, 6, 9, 12, ...?",
+   "svar": "15."
+  },
+  {
+   "slug": "logikk-35",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "En mann bygger et hus med alle fire vegger vendt mot sør. En bjørn går forbi huset. Hvilken farge har bjørnen?",
+   "svar": "Hvit, for det må være en isbjørn ved Nordpolen."
+  },
+  {
+   "slug": "logikk-36",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis det tar 10 minutter å koke ett egg, hvor lang tid tar det å koke fem egg samtidig i samme gryte?",
+   "svar": "10 minutter."
+  },
+  {
+   "slug": "logikk-37",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du har to tau som hver brenner i nøyaktig én time når du tenner den ene enden. Hvordan kan du måle 45 minutter med disse?",
+   "svar": "Tenner det ene tauet i begge ender og det andre i den ene enden samtidig; når det første tauet er brent opp etter 30 minutter, tenner du den andre enden av det andre tauet, som da tar 15 minutter til."
+  },
+  {
+   "slug": "logikk-38",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvordan kan du kutte en rund kake i åtte like stykker med bare tre rette kutt?",
+   "svar": "Først kutter du kaken i to, så stabler du de to bitene og kutter igjen, og til slutt stabler du de fire bitene og kutter en tredje gang."
+  },
+  {
+   "slug": "logikk-39",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du har en skuff med 10 røde og 10 blå sokker. Det er helt mørkt i rommet. Hvor mange sokker må du minst ta for å være sikker på at du har to sokker i samme farge?",
+   "svar": "Tre sokker."
+  },
+  {
+   "slug": "logikk-40",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "En båt ligger ved kai med en stige som henger ned i vannet. Trinnene er 30 cm fra hverandre. Hvis tidevannet stiger med 1 meter, hvor mange trinn blir da under vann?",
+   "svar": "Like mange som før, fordi båten flyter opp sammen med tidevannet."
+  },
+  {
    "slug": "naturvitenskap-01",
    "kategori": "naturvitenskap",
    "opprettet": "2026-12-08",
@@ -1142,6 +1359,62 @@ window.SPORSMAL_DATA = {
    "opprettet": "2026-12-08",
    "tekst": "Hva ville skjedd hvis månen plutselig forsvant?",
    "svar": ""
+  },
+  {
+   "slug": "naturvitenskap-33",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor kan fugler sitte på strømlinjen uten å få støt?",
+   "svar": "Fordi de ikke er i kontakt med bakken samtidig, så går det ingen strøm gjennom dem."
+  },
+  {
+   "slug": "naturvitenskap-34",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva skjer med en ballong hvis du slipper den ut i et rom?",
+   "svar": "Den flyr rundt i rommet til lufta går ut av den."
+  },
+  {
+   "slug": "naturvitenskap-35",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor blir det dugg på utsiden av et glass med kaldt vann om sommeren?",
+   "svar": "Fordi lufta rundt glasset blir avkjølt og vanndampen i lufta blir til vanndråper."
+  },
+  {
+   "slug": "naturvitenskap-36",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor trenger kroppen vår oksygen for å fungere?",
+   "svar": "Fordi oksygen brukes til å lage energi fra maten vi spiser."
+  },
+  {
+   "slug": "naturvitenskap-37",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som får en magnet til å trekke til seg jern?",
+   "svar": "Et usynlig kraftfelt som kalles magnetfelt."
+  },
+  {
+   "slug": "naturvitenskap-38",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor blir det varmere inne i et drivhus enn ute på samme tid?",
+   "svar": "Fordi glasset slipper sollyset inn, men holder på varmen inne."
+  },
+  {
+   "slug": "naturvitenskap-39",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva skjer med en isbit hvis du drysser salt på den?",
+   "svar": "Den smelter raskere fordi salt senker frysepunktet til vannet."
+  },
+  {
+   "slug": "naturvitenskap-40",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor blir det kaldere jo høyere opp i fjellet du kommer?",
+   "svar": "Fordi lufta blir tynnere og ikke kan holde på like mye varme."
   }
  ]
 };

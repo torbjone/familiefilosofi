@@ -2,6 +2,7 @@
 
 const ANTALL_SYNLIGE = 20;
 const LAGRINGSNOKKEL = "filosofi.svar";
+const ENHET_NOKKEL = "filosofi.enhet";
 
 const KATEGORINAVN = {
   filosofi: "Filosofi",
@@ -18,6 +19,8 @@ let alle = [];
 let utvalg = [];
 let visFerdige = false;
 let svar = lesSvar();
+let teller = {};   // felles telleverk fra svar.php: {slug: {ferdig, opp, ned}}
+let enhet = lesEnhet();
 
 /* ---------- lagring ---------- */
 
@@ -41,6 +44,47 @@ function lagreSvar() {
 
 function hentSvar(slug) {
   return svar[slug] || { ferdig: false, tommel: null };
+}
+
+function lesEnhet() {
+  try {
+    let id = localStorage.getItem(ENHET_NOKKEL);
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)) + "-" + Date.now().toString(36);
+      localStorage.setItem(ENHET_NOKKEL, id);
+    }
+    return id;
+  } catch (e) {
+    return "enhet-" + Math.random().toString(36).slice(2);
+  }
+}
+
+async function hentTeller() {
+  if (location.protocol === "file:") return;
+  try {
+    const r = await fetch("svar.php", { cache: "no-cache" });
+    if (r.ok) teller = await r.json();
+  } catch (e) {
+    /* teller blir tom; siden fungerer fortsatt med lokal tilstand */
+  }
+}
+
+async function lagrePaaServer(slug) {
+  if (location.protocol === "file:") return;
+  const s = hentSvar(slug);
+  try {
+    const r = await fetch("svar.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enhet, slug, ferdig: s.ferdig, tommel: s.tommel }),
+    });
+    if (r.ok) {
+      const t = await r.json();
+      teller[slug] = t;
+    }
+  } catch (e) {
+    /* prøv igjen ved neste endring */
+  }
 }
 
 /* ---------- visning ---------- */
@@ -96,6 +140,13 @@ function tegnListe() {
       svar.id = "svar-" + spm.slug;
       svar.textContent = spm.svar;
       hoved.appendChild(svar);
+    }
+    const t = teller[spm.slug] || { ferdig: 0, opp: 0, ned: 0 };
+    if (t.ferdig + t.opp + t.ned > 0) {
+      const telle = document.createElement("p");
+      telle.className = "sporsmal__teller";
+      telle.textContent = `✅ ${t.ferdig} · 👍 ${t.opp} · 👎 ${t.ned}`;
+      hoved.appendChild(telle);
     }
 
     const knapper = document.createElement("div");
@@ -202,6 +253,7 @@ async function start() {
   }
 
   alle = data.sporsmal;
+  await hentTeller();
   el("dato-merke").textContent = "Dagens spørsmål · " + data.dato;
   settUtvalg(Array.isArray(data.dagens) && data.dagens.length ? data.dagens : bland(alle).slice(0, ANTALL_SYNLIGE).map((s) => s.slug));
 
@@ -224,6 +276,7 @@ async function start() {
     const slug = boks.dataset.slug;
     svar[slug] = { ...hentSvar(slug), ferdig: boks.checked };
     lagreSvar();
+    lagrePaaServer(slug).then(tegnListe);
     tegnListe();
   });
 
@@ -243,6 +296,7 @@ async function start() {
     const verdi = knapp.dataset.funksjon === "tommel-opp" ? "opp" : "ned";
     svar[slug] = { ferdig: nå.ferdig, tommel: nå.tommel === verdi ? null : verdi };
     lagreSvar();
+    lagrePaaServer(slug).then(tegnListe);
     tegnListe();
   });
 }

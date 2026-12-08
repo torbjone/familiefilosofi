@@ -156,6 +156,12 @@ main { max-width: 62rem; margin: 0 auto; }
   font-size: .95rem;
 }
 
+.sporsmal__teller {
+  margin: .4rem 0 0;
+  font-size: .8rem;
+  color: var(--dempet);
+}
+
 .sporsmal__knapper { display: flex; align-items: center; gap: .5rem; }
 
 .avkryssing {

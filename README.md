@@ -30,7 +30,9 @@ skript/lag_sporsmal.py    <- lager nye spørsmål med Mistral (samme stil som fa
   andre fra lista.
 - Man kan **krysse av** et spørsmål når man er ferdig med det, og gi **tommel
   opp** 👍 for spesielt bra spørsmål eller **tommel ned** 👎 for dårlige.
-  Valgene lagres i nettleseren på enheten (localStorage).
+  Hver enhet har sin egen tilstand i nettleseren (localStorage), mens
+  **telleverket (✅/👍/👎) er felles for alle** og lagres av `docs/svar.php`
+  i `docs/svar.json` på webhotellet (krever PHP, som domene.no har).
 - **Kopier tilbakemelding** lager en markdown-tekst med alle tommel opp/ned.
   Lim den inn i `tilbakemelding.md` i repoet – da bruker roboten den når nye
   spørsmål skal lages (unngå dårlige, lag flere gode).

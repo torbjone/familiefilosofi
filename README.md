@@ -63,12 +63,19 @@ Deretter `python3 bygg.py` og `./last-opp.sh`. Slett filen for å fjerne spørsm
 To mekanismer:
 
 1. **Hver morgen kl. 06 (norsk tid)** kjører `.github/workflows/fyll-sporsmal.yml`:
-   den sjekker hvor mange spørsmål som ligger i `sporsmal/`, og hvis det er færre
-   enn 200 lager den nye med Mistral (`skript/lag_sporsmal.py --fyll-opp`), i
-   samme stil som skillen `/family-questions`. Deretter bygges siden, endringen
-   committes og lastes opp til vness.no. Kan også startes manuelt under
+   den laster først ned `svar.json` (telleverket) fra webhotellet via FTP, sjekker
+   hvor mange spørsmål som ligger i `sporsmal/`, og hvis det er færre enn 200 lager
+   den nye med Mistral (`skript/lag_sporsmal.py --fyll-opp`), i samme stil som
+   skillen `/family-questions`. **Tilbakemeldinger (👍/👎) fra telleverket** gjøres
+   automatisk om til tekst som Mistral får beskjed om å ta hensyn til –
+   «Kopier tilbakemelding»/`tilbakemelding.md` er bare et supplement nå.
+   Deretter bygges siden, endringen committes og lastes opp til vness.no.
+   Kan også startes manuelt under
    **Actions → Fyll på spørsmål hver morgen → Run workflow**.
-2. `bygg.py` skriver en **advarsel** hver gang den skjulte lista har færre enn
+2. Når `svar.json` finnes lokalt, hopper `bygg.py` over spørsmål som er krysset
+   av på minst `SPORSMAL_FERDIG_TERSKEL` enheter (standard 2) i dagens utvalg.
+   Både `publiser.yml` og `fyll-sporsmal.yml` laster ned filen før bygging.
+3. `bygg.py` skriver en **advarsel** hver gang den skjulte lista har færre enn
    200 spørsmål, så det oppdages også ved vanlig bygging.
 
 For å lage nye spørsmål manuelt:

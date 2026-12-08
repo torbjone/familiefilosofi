@@ -1,8 +1,11 @@
 name: Publiser når en pull request er godtatt
 
-# Startes når en pull request blir slått sammen (godtatt) inn i main.
+# Startes ved hver push til main, når en pull request blir slått sammen
+# (godtatt) inn i main, eller ved manuell kjøring.
 # Bygger nettsiden på nytt og laster den opp til vness.no/filosofi.
 on:
+  push:
+    branches: [main]
   pull_request:
     types: [closed]
     branches: [main]
@@ -18,8 +21,12 @@ concurrency:
 
 jobs:
   publiser:
-    # Bare når pull requesten faktisk ble slått sammen, ikke bare lukket.
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    # Ved push til main, ved manuell kjøring, eller når pull requesten
+    # faktisk ble slått sammen (ikke bare lukket).
+    if: >-
+      github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event.pull_request.merged == true
     runs-on: ubuntu-latest
 
     steps:

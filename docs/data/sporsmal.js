@@ -1,26 +1,26 @@
 window.SPORSMAL_DATA = {
  "dato": "2026-12-08",
  "dagens": [
-  "filosofi-06",
-  "logikk-08",
-  "gate-03",
-  "logikk-13",
-  "filosofi-14",
-  "naturvitenskap-13",
-  "gate-16",
-  "etikk-18",
-  "logikk-19",
-  "filosofi-19",
-  "gate-09",
-  "etikk-03",
-  "gate-18",
+  "filosofi-01",
+  "logikk-03",
+  "etikk-22",
+  "logikk-18",
+  "filosofi-18",
+  "naturvitenskap-15",
+  "etikk-09",
   "filosofi-04",
-  "gate-07",
-  "gate-10",
-  "naturvitenskap-14",
-  "naturvitenskap-06",
-  "naturvitenskap-20",
-  "naturvitenskap-05"
+  "gate-17",
+  "logikk-14",
+  "gate-16",
+  "gate-25",
+  "logikk-25",
+  "etikk-02",
+  "naturvitenskap-11",
+  "etikk-10",
+  "filosofi-28",
+  "filosofi-03",
+  "etikk-05",
+  "logikk-28"
  ],
  "sporsmal": [
   {
@@ -144,6 +144,78 @@ window.SPORSMAL_DATA = {
    "tekst": "Hva ville du gjort hvis det bare var én plass igjen på en lekeplass?"
   },
   {
+   "slug": "etikk-21",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du finner en nøkkelring på lekeplassen. Hva gjør du?"
+  },
+  {
+   "slug": "etikk-22",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du har fått en stor pose godteri. En ny elev i klassen har ikke med seg noe. Hva gjør du?"
+  },
+  {
+   "slug": "etikk-23",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du ser at noen skriver på pulten med tusj. Skal du si ifra?"
+  },
+  {
+   "slug": "etikk-24",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Er det greit å lese en melding på en venns telefon hvis du tror det er viktig?"
+  },
+  {
+   "slug": "etikk-25",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du ser at noen står alene i friminuttet hver dag. Hva gjør du?"
+  },
+  {
+   "slug": "etikk-26",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du vinner en konkurranse, men du vet at dommeren gjorde en feil. Hva gjør du?"
+  },
+  {
+   "slug": "etikk-27",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du ser at en voksen kjører bil for fort forbi skolen. Hva gjør du?"
+  },
+  {
+   "slug": "etikk-28",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Er det greit å ta æren for noe en venn har gjort?"
+  },
+  {
+   "slug": "etikk-29",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du hører at noen planlegger å gjøre noe de ikke har lov til. Hva gjør du?"
+  },
+  {
+   "slug": "etikk-30",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du får vite at en venn har problemer hjemme. Skal du fortelle det til noen voksne?"
+  },
+  {
+   "slug": "etikk-31",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Er det riktig å ekskludere noen fra leken bare fordi de er annerledes?"
+  },
+  {
+   "slug": "etikk-32",
+   "kategori": "etikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du blir invitert til bursdag, men du har ikke råd til gave. Hva gjør du?"
+  },
+  {
    "slug": "filosofi-01",
    "kategori": "filosofi",
    "opprettet": "2026-12-08",
@@ -262,6 +334,78 @@ window.SPORSMAL_DATA = {
    "kategori": "filosofi",
    "opprettet": "2026-12-08",
    "tekst": "Hva om du måtte velge: alltid si hva du tenker, eller aldri si hva du tenker?"
+  },
+  {
+   "slug": "filosofi-21",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det viktigste å lære seg mens man er barn?"
+  },
+  {
+   "slug": "filosofi-22",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Kan man være redd for noe man aldri har prøvd?"
+  },
+  {
+   "slug": "filosofi-23",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er forskjellen på å ha rett og å få rett?"
+  },
+  {
+   "slug": "filosofi-24",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor tror du noen blir sjalu på andres ting?"
+  },
+  {
+   "slug": "filosofi-25",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva betyr det å være modig?"
+  },
+  {
+   "slug": "filosofi-26",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det beste med å være akkurat din alder nå?"
+  },
+  {
+   "slug": "filosofi-27",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er kjærlighet?"
+  },
+  {
+   "slug": "filosofi-28",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor er det noen ganger vanskelig å si unnskyld?"
+  },
+  {
+   "slug": "filosofi-29",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva ville du gjort hvis du kunne bli usynlig i én time?"
+  },
+  {
+   "slug": "filosofi-30",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Kan man ha en bestevenn som bor langt unna?"
+  },
+  {
+   "slug": "filosofi-31",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva gjør du når en venn er lei seg?"
+  },
+  {
+   "slug": "filosofi-32",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor tror du vi gjesper når andre gjesper?"
   },
   {
    "slug": "gate-01",
@@ -384,6 +528,78 @@ window.SPORSMAL_DATA = {
    "tekst": "Hva kan fylle et helt rom, men tar ikke noe som helst plass?"
   },
   {
+   "slug": "gate-21",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva går opp når regnet kommer ned?"
+  },
+  {
+   "slug": "gate-22",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva har hender, men kan ikke klappe?"
+  },
+  {
+   "slug": "gate-23",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er svart når du kjøper det, rødt når du bruker det, og grått når du kaster det?"
+  },
+  {
+   "slug": "gate-24",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva har en ring, men ikke noen finger?"
+  },
+  {
+   "slug": "gate-25",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva blir renere jo mer du vasker den?"
+  },
+  {
+   "slug": "gate-26",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva har en tunge, men kan ikke snakke?"
+  },
+  {
+   "slug": "gate-27",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva går ned hver kveld, men kommer aldri opp igjen?"
+  },
+  {
+   "slug": "gate-28",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva kan du kaste, men som kommer tilbake til deg?"
+  },
+  {
+   "slug": "gate-29",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva har ører, men kan ikke høre?"
+  },
+  {
+   "slug": "gate-30",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva går rundt i huset, men rører ikke veggene?"
+  },
+  {
+   "slug": "gate-31",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva går med hodet først ned i bakken?"
+  },
+  {
+   "slug": "gate-32",
+   "kategori": "gate",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva har en munn, men ikke tenner?"
+  },
+  {
    "slug": "logikk-01",
    "kategori": "logikk",
    "opprettet": "2026-12-08",
@@ -504,6 +720,78 @@ window.SPORSMAL_DATA = {
    "tekst": "Hvis et elektrisk tog kjører sørover, hvilken vei blåser røyken da?"
   },
   {
+   "slug": "logikk-21",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis alle fugler kan fly, og pingvinen er en fugl, kan pingvinen fly da?"
+  },
+  {
+   "slug": "logikk-22",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er halvparten av to pluss to?"
+  },
+  {
+   "slug": "logikk-23",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva kommer etter i rekken: 1, 1, 2, 3, 5, 8, ...?"
+  },
+  {
+   "slug": "logikk-24",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis det tar 5 maskiner 5 minutter å lage 5 ting, hvor lang tid tar det 100 maskiner å lage 100 ting?"
+  },
+  {
+   "slug": "logikk-25",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "En lege gir deg tre piller og sier du skal ta én hver halvtime. Hvor lenge varer pillene?"
+  },
+  {
+   "slug": "logikk-26",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis du kjører forbi den andreplassen i et løp, hvilken plass er du på da?"
+  },
+  {
+   "slug": "logikk-27",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvilket ord blir kortere jo flere bokstaver du legger til?"
+  },
+  {
+   "slug": "logikk-28",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis du har 8 lys, og du blåser ut 3 av dem, hvor mange har du da?"
+  },
+  {
+   "slug": "logikk-29",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du står i en kø. Personen foran deg er nummer 5 fra starten, og nummer 3 fra slutten. Hvor mange står i køen?"
+  },
+  {
+   "slug": "logikk-30",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvis A er B sin søster, og B er C sin bror, hva er A for C?"
+  },
+  {
+   "slug": "logikk-31",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvor mange dyr av hver art tok Moses med på arken?"
+  },
+  {
+   "slug": "logikk-32",
+   "kategori": "logikk",
+   "opprettet": "2026-12-08",
+   "tekst": "Du har to mynter som til sammen utgjør 30 øre. Den ene mynten er ikke en 10-øring. Hva er de to myntene?"
+  },
+  {
    "slug": "naturvitenskap-01",
    "kategori": "naturvitenskap",
    "opprettet": "2026-12-08",
@@ -622,6 +910,78 @@ window.SPORSMAL_DATA = {
    "kategori": "naturvitenskap",
    "opprettet": "2026-12-08",
    "tekst": "Hvorfor kan vi ikke høre noen lyder i verdensrommet?"
+  },
+  {
+   "slug": "naturvitenskap-21",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor blir det varmere om sommeren enn om vinteren?"
+  },
+  {
+   "slug": "naturvitenskap-22",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva skjer med vannet når det koker?"
+  },
+  {
+   "slug": "naturvitenskap-23",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor flyter is på vannet i stedet for å synke?"
+  },
+  {
+   "slug": "naturvitenskap-24",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er det som får en ballong til å fly opp i lufta?"
+  },
+  {
+   "slug": "naturvitenskap-25",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor har kameler pukler på ryggen?"
+  },
+  {
+   "slug": "naturvitenskap-26",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva skjer med en plante hvis den ikke får lys på lenge?"
+  },
+  {
+   "slug": "naturvitenskap-27",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor ser vi vårt eget speilbilde i vann, men ikke i en stein?"
+  },
+  {
+   "slug": "naturvitenskap-28",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva er en skygge egentlig?"
+  },
+  {
+   "slug": "naturvitenskap-29",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor blir det stille etter et snøfall?"
+  },
+  {
+   "slug": "naturvitenskap-30",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva skjer med en sommerfugl når den kommer ut av puppen?"
+  },
+  {
+   "slug": "naturvitenskap-31",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hvorfor kan vi se stjerner bedre på landet enn i byen?"
+  },
+  {
+   "slug": "naturvitenskap-32",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-08",
+   "tekst": "Hva ville skjedd hvis månen plutselig forsvant?"
   }
  ]
 };

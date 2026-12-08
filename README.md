@@ -73,7 +73,7 @@ To mekanismer:
    Kan også startes manuelt under
    **Actions → Fyll på spørsmål hver morgen → Run workflow**.
 2. Når `svar.json` finnes lokalt, hopper `bygg.py` over spørsmål som er krysset
-   av på minst `SPORSMAL_FERDIG_TERSKEL` enheter (standard 2) i dagens utvalg.
+   av på minst `SPORSMAL_FERDIG_TERSKEL` enheter (standard 1) i dagens utvalg.
    Både `publiser.yml` og `fyll-sporsmal.yml` laster ned filen før bygging.
 3. `bygg.py` skriver en **advarsel** hver gang den skjulte lista har færre enn
    200 spørsmål, så det oppdages også ved vanlig bygging.

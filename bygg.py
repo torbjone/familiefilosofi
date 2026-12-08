@@ -24,7 +24,7 @@ SVAR_FIL = ROT / "svar.json"  # lastes ned fra webhotellet av workflowene
 
 # Et spørsmål regnes som globalt ferdig når minst så mange enheter har
 # krysset det av (svar.json fra nettsiden).
-FERDIG_TERSKEL = int(os.environ.get("SPORSMAL_FERDIG_TERSKEL", "2"))
+FERDIG_TERSKEL = int(os.environ.get("SPORSMAL_FERDIG_TERSKEL", "1"))
 
 MAL_ANTALL = 200   # hvor mange spørsmål den skjulte lista bør inneholde
 DAGENS_ANTALL = 20  # hvor mange som er synlige på siden hver dag

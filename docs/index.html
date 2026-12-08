@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filosofi – spørsmål til familien</title>
+<meta name="description" content="Dagens filosofi-, gåte- og tankevekkende spørsmål for familien Vefferstad Ness.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤔</text></svg>">
+</head>
+<body>
+<header class="topp">
+  <p class="kicker" id="dato-merke">Dagens spørsmål</p>
+  <h1>Filosofi til middagsbordet</h1>
+  <p class="ingress" id="ingress-tekst">Tjue spørsmål å snakke om sammen – filosofi, naturfag, etikk, logikk og gåter.</p>
+  <div class="knapperad">
+    <button type="button" class="knapp knapp--primar" id="tilfeldig">Tilfeldig utvalg</button>
+    <button type="button" class="knapp" id="vis-ferdige" aria-pressed="false">Vis ferdige</button>
+    <button type="button" class="knapp" id="kopier-tilbakemelding">Kopier tilbakemelding</button>
+  </div>
+  <p class="tilbakemelding-status skjult" id="tilbakemelding-status"></p>
+</header>
+
+<main>
+  <ol class="sporsmal-liste" id="sporsmal-liste"></ol>
+  <p class="fisk-status" id="status-tekst"></p>
+  <p class="feil skjult" id="feil"></p>
+</main>
+
+<footer class="bunn">
+  <p>Spørsmålene ligger i en skjult liste på 200. Kryss av når dere er ferdige, og bruk 👍/👎 til å si hvilke som var best.</p>
+</footer>
+
+<script src="data/sporsmal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

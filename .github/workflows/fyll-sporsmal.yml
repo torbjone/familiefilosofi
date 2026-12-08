@@ -1,0 +1,68 @@
+name: Fyll på spørsmål hver morgen
+
+# Sjekker hver morgen om den skjulte lista i sporsmal/ begynner å gå tom,
+# og lager nye spørsmål med Mistral til målet (200) er nådd.
+# Kan også startes manuelt under Actions -> "Fyll på spørsmål hver morgen".
+on:
+  schedule:
+    # 05:00 UTC = 06:00 norsk vintertid / 07:00 sommertid
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fyll-sporsmal
+  cancel-in-progress: false
+
+jobs:
+  fyll-opp:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Lag nye spørsmål hvis lista går mot tom
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python3 skript/lag_sporsmal.py --fyll-opp
+
+      - name: Bygg nettsiden
+        run: python3 bygg.py
+
+      - name: Commit og push hvis noe er endret
+        run: |
+          git config user.name "vness-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain sporsmal docs tilbakemelding.md)" ]; then
+            git add sporsmal docs tilbakemelding.md
+            git commit -m "Nye spørsmål generert automatisk"
+            git push
+          else
+            echo "Lista har allerede nok spørsmål – ingen endringer."
+          fi
+
+      - name: Last opp til vness.no
+        env:
+          FTP_VERT: ${{ secrets.FTP_VERT }}
+          FTP_BRUKER: ${{ secrets.FTP_BRUKER }}
+          FTP_PASSORD: ${{ secrets.FTP_PASSORD }}
+          FJERNMAPPE: ${{ secrets.FJERNMAPPE }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          lftp -c "
+          set ftp:ssl-force true;
+          set ftp:ssl-protect-data true;
+          set ssl:verify-certificate no;
+          open -u '$FTP_BRUKER','$FTP_PASSORD' '$FTP_VERT';
+          mirror --reverse --delete --parallel=4 docs/ '${FJERNMAPPE:-/www/filosofi}';
+          "

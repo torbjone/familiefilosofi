@@ -27,6 +27,7 @@ from datetime import date
 ROT = pathlib.Path(__file__).resolve().parent.parent
 SPORSMAL = ROT / "sporsmal"
 TILBAKEMELDING = ROT / "tilbakemelding.md"
+SVAR_FIL = ROT / "svar.json"  # lastes ned fra webhotellet av fyll-sporsmal.yml
 
 API_URL = "https://api.mistral.ai/v1/chat/completions"
 MODELL = os.environ.get("MISTRAL_MODELL", "mistral-large-latest")
@@ -135,6 +136,50 @@ def les_tilbakemelding() -> str:
     return TILBAKEMELDING.read_text(encoding="utf-8").strip()
 
 
+def les_tekst_per_slug() -> dict[str, str]:
+    ut: dict[str, str] = {}
+    if not SPORSMAL.is_dir():
+        return ut
+    for fil in sorted(SPORSMAL.glob("*.md")):
+        deler = fil.read_text(encoding="utf-8").split("---", 2)
+        if len(deler) >= 3 and deler[2].strip():
+            ut[fil.stem] = " ".join(deler[2].split())
+    return ut
+
+
+def les_tilbakemelding_fra_svar() -> str:
+    """Gjør svar.json (felles telleverk fra nettsiden) om til tilbakemeldingstekst."""
+    if not SVAR_FIL.is_file():
+        return ""
+    try:
+        data = json.loads(SVAR_FIL.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return ""
+    if not isinstance(data, dict):
+        return ""
+    tekster = les_tekst_per_slug()
+    opp: list[str] = []
+    ned: list[str] = []
+    for slug, rad in data.items():
+        if slug not in tekster or not isinstance(rad, dict):
+            continue
+        enheter = rad.get("enheter", {})
+        o = sum(1 for s in enheter.values() if isinstance(s, dict) and s.get("tommel") == "opp")
+        n = sum(1 for s in enheter.values() if isinstance(s, dict) and s.get("tommel") == "ned")
+        if o > n:
+            opp.append(f"- {tekster[slug]} (👍 {o})")
+        elif n > o:
+            ned.append(f"- {tekster[slug]} (👎 {n})")
+    if not opp and not ned:
+        return ""
+    deler = ["Automatisk fra telleverket på vness.no/filosofi:", ""]
+    deler += ["## Tommer opp (lag gjerne flere lignende)", ""]
+    deler += opp or ["- (ingen ennå)"]
+    deler += ["", "## Tommer ned (unngå lignende)", ""]
+    deler += ned or ["- (ingen ennå)"]
+    return "\n".join(deler)
+
+
 def neste_nummer(kategori: str) -> int:
     hoyeste = 0
     if SPORSMAL.is_dir():
@@ -186,7 +231,7 @@ def main() -> int:
     bruker = f"Lag {antall} nye spørsmål, jevnt fordelt på kategoriene filosofi, naturvitenskap, etikk, logikk og gate."
     bruker += "\n\nIkke gjenta noen av disse spørsmålene som allerede finnes:\n"
     bruker += "\n".join(f"- {t}" for t in eksisterende[-200:])
-    tilbakemelding = les_tilbakemelding()
+    tilbakemelding = (les_tilbakemelding() + "\n" + les_tilbakemelding_fra_svar()).strip()
     if tilbakemelding:
         bruker += (
             "\n\nTilbakemelding fra familien på tidligere spørsmål "

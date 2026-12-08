@@ -10,6 +10,7 @@ Kjor:  python3 bygg.py
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import random
 import sys
@@ -19,6 +20,11 @@ ROT = pathlib.Path(__file__).resolve().parent
 SPORSMAL = ROT / "sporsmal"
 UT = ROT / "docs" / "data" / "sporsmal.json"
 UT_JS = ROT / "docs" / "data" / "sporsmal.js"
+SVAR_FIL = ROT / "svar.json"  # lastes ned fra webhotellet av workflowene
+
+# Et spørsmål regnes som globalt ferdig når minst så mange enheter har
+# krysset det av (svar.json fra nettsiden).
+FERDIG_TERSKEL = int(os.environ.get("SPORSMAL_FERDIG_TERSKEL", "2"))
 
 MAL_ANTALL = 200   # hvor mange spørsmål den skjulte lista bør inneholde
 DAGENS_ANTALL = 20  # hvor mange som er synlige på siden hver dag
@@ -58,6 +64,27 @@ def dagens_utvalg(slugs: list[str], dag: date) -> list[str]:
     utvalg = slugs[:]
     rnd.shuffle(utvalg)
     return utvalg[: min(DAGENS_ANTALL, len(utvalg))]
+
+
+def ferdige_slugs() -> set[str]:
+    """Spørsmål krysset av på minst FERDIG_TERSKEL enheter, hvis svar.json finnes."""
+    if not SVAR_FIL.is_file():
+        return set()
+    try:
+        data = json.loads(SVAR_FIL.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return set()
+    if not isinstance(data, dict):
+        return set()
+    ut = set()
+    for slug, rad in data.items():
+        if not isinstance(rad, dict):
+            continue
+        enheter = rad.get("enheter", {})
+        ferdig = sum(1 for s in enheter.values() if isinstance(s, dict) and s.get("ferdig"))
+        if ferdig >= FERDIG_TERSKEL:
+            ut.add(slug)
+    return ut
 
 
 def main() -> int:
@@ -110,10 +137,12 @@ def main() -> int:
         )
 
     i_dag = date.today()
+    ferdig = ferdige_slugs()
     slugs = [s["slug"] for s in sporsmal]
+    aktive = [s for s in slugs if s not in ferdig] or slugs
     data = {
         "dato": i_dag.isoformat(),
-        "dagens": dagens_utvalg(slugs, i_dag),
+        "dagens": dagens_utvalg(aktive, i_dag),
         "sporsmal": sporsmal,
     }
 

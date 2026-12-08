@@ -39,6 +39,24 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Last ned telleverk (svar.json) fra webhotellet
+        env:
+          FTP_VERT: ${{ secrets.FTP_VERT }}
+          FTP_BRUKER: ${{ secrets.FTP_BRUKER }}
+          FTP_PASSORD: ${{ secrets.FTP_PASSORD }}
+          FJERNMAPPE: ${{ secrets.FJERNMAPPE }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          lftp -c "
+          set ftp:ssl-force true;
+          set ftp:ssl-protect-data true;
+          set ssl:verify-certificate no;
+          open -u '$FTP_BRUKER','$FTP_PASSORD' '$FTP_VERT';
+          get '${FJERNMAPPE:-/www/filosofi}/svar.json' -o svar.json;
+          " || true
+          if [ -f svar.json ]; then echo "Fant svar.json"; else echo "Ingen svar.json ennå – går videre uten."; fi
+
       - name: Bygg nettsiden
         run: python3 bygg.py
 

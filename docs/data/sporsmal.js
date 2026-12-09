@@ -1,26 +1,26 @@
 window.SPORSMAL_DATA = {
- "dato": "2026-12-08",
+ "dato": "2026-12-09",
  "dagens": [
-  "gate-20",
-  "naturvitenskap-24",
-  "logikk-36",
-  "logikk-01",
-  "naturvitenskap-30",
-  "etikk-10",
-  "gate-22",
-  "gate-30",
+  "logikk-33",
+  "filosofi-03",
+  "naturvitenskap-13",
+  "filosofi-01",
+  "etikk-04",
+  "etikk-27",
   "etikk-38",
-  "filosofi-28",
-  "gate-38",
-  "gate-27",
-  "logikk-34",
-  "filosofi-14",
-  "etikk-14",
-  "naturvitenskap-07",
-  "etikk-23",
-  "logikk-20",
-  "logikk-03",
-  "naturvitenskap-40"
+  "etikk-05",
+  "naturvitenskap-28",
+  "filosofi-33",
+  "gate-29",
+  "logikk-27",
+  "etikk-11",
+  "naturvitenskap-09",
+  "filosofi-34",
+  "etikk-25",
+  "logikk-29",
+  "logikk-11",
+  "etikk-07",
+  "gate-37"
  ],
  "sporsmal": [
   {
@@ -304,6 +304,13 @@ window.SPORSMAL_DATA = {
    "svar": ""
   },
   {
+   "slug": "etikk-41",
+   "kategori": "etikk",
+   "opprettet": "2026-12-09",
+   "tekst": "Du har lovet bestevennen din å møtes et sted, men så blir du invitert til noe du har veldig lyst på samme tid. Hva gjør du?",
+   "svar": ""
+  },
+  {
    "slug": "filosofi-01",
    "kategori": "filosofi",
    "opprettet": "2026-12-08",
@@ -584,6 +591,13 @@ window.SPORSMAL_DATA = {
    "svar": ""
   },
   {
+   "slug": "filosofi-41",
+   "kategori": "filosofi",
+   "opprettet": "2026-12-09",
+   "tekst": "Hva er viktigere: å alltid ha rett, eller å ha det godt sammen med andre?",
+   "svar": ""
+  },
+  {
    "slug": "gate-01",
    "kategori": "gate",
    "opprettet": "2026-12-08",
@@ -855,6 +869,13 @@ window.SPORSMAL_DATA = {
    "opprettet": "2026-12-08",
    "tekst": "Hva er det som går inn i huset gjennom nøkkelhullet?",
    "svar": "En nøkkel."
+  },
+  {
+   "slug": "gate-40",
+   "kategori": "gate",
+   "opprettet": "2026-12-09",
+   "tekst": "Hva er det som tilhører deg, men som andre bruker oftere enn du selv gjør?",
+   "svar": "Navnet ditt."
   },
   {
    "slug": "logikk-01",
@@ -1137,6 +1158,13 @@ window.SPORSMAL_DATA = {
    "svar": "Like mange som før, fordi båten flyter opp sammen med tidevannet."
   },
   {
+   "slug": "logikk-41",
+   "kategori": "logikk",
+   "opprettet": "2026-12-09",
+   "tekst": "En mor har fire døtre, og hver av døtrene har én bror. Hvor mange barn har moren til sammen?",
+   "svar": "Fem barn – fire døtre og én sønn."
+  },
+  {
    "slug": "naturvitenskap-01",
    "kategori": "naturvitenskap",
    "opprettet": "2026-12-08",
@@ -1415,6 +1443,13 @@ window.SPORSMAL_DATA = {
    "opprettet": "2026-12-08",
    "tekst": "Hvorfor blir det kaldere jo høyere opp i fjellet du kommer?",
    "svar": "Fordi lufta blir tynnere og ikke kan holde på like mye varme."
+  },
+  {
+   "slug": "naturvitenskap-41",
+   "kategori": "naturvitenskap",
+   "opprettet": "2026-12-09",
+   "tekst": "Hvorfor ser vi lynet før vi hører tordenet?",
+   "svar": "Fordi lyset reiser mye raskere enn lyden gjennom lufta."
   }
  ]
 };
